@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভিডিও দেখে আয় - স্বাগতম</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+        }
+
+        /* লাইভ ইউজার কাউন্টার */
+        #live-counter {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #00ff00;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            z-index: 2000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* বিজ্ঞাপন পর্দা (Splash Screen) */
+        #ad-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        #ad-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid white;
+        }
+
+        #countdown {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* মূল ওয়েবসাইট কন্টেন্ট */
+        #main-content {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header {
+            background-color: #764ba2;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            color: #333;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .task-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .task-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: left;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .task-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .task-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .task-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .task-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .task-btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="live-counter">👥 লাইভ ইউজার: <span id="user-count">5000</span></div>
+
+    <div id="ad-screen">
+        <div id="ad-content">
+            <h1>বিশেষ অফার!</h1>
+            <p>আমাদের নতুন ভিডিও প্ল্যাটফর্মে স্বাগতম।</p>
+            <p>ওয়েবসাইটে প্রবেশ করার জন্য অপেক্ষা করুন:</p>
+            <div id="countdown">1</div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="header">
+            <h1>ভিডিও দেখে আয় করুন</h1>
+            <p>নিচের কাজগুলো সম্পন্ন করে প্রতিদিন আয় করুন।</p>
+            <div class="stats">
+                বিজ্ঞাপন দেখা হয়েছে: <span id="ad-limit">0</span>/10 | 
+                মোট আয়: $<span id="total-earnings">0.00</span> <br>
+                পরবর্তী বিজ্ঞাপন: <span id="timer-display">00:00</span>
+            </div>
+        </div>
+
+        <div class="task-container">
+            <div class="task-card">
+                <span class="task-icon">🎥</span>
+                <div class="task-title">ভিডিও কাজ ১</div>
+                <p class="task-desc">৬০ সেকেন্ডের ভিডিও | আয়: $0.05</p>
+                <button class="task-btn" id="btn-1" onclick="openAd('https://www.effectivegatecpm.com/br4wicq9e?key=c70105fc2f5c497047280b40f41c65ae', 60, 0.05)">কাজ শুরু করুন</button>
+            </div>
+
+            <div class="task-card">
+                <span class="task-icon">📺</span>
+                <div class="task-title">ভিডিও কাজ ২</div>
+                <p class="task-desc">৩০ সেকেন্ডের ভিডিও | আয়: $0.02</p>
+                <button class="task-btn" id="btn-2" onclick="openAd('https://www.effectivegatecpm.com/rsqjvvpd0c?key=168766144dc9e95b5fb74b596280a350', 30, 0.02)">কাজ শুরু করুন</button>
+            </div>
+            
+             <div class="task-card">
+                <span class="task-icon">💡</span>
+                <div class="task-title">ভিডিও কাজ ৩</div>
+                <p class="task-desc">১২০ সেকেন্ডের ভিডিও | আয়: $0.10</p>
+                <button class="task-btn" id="btn-3" onclick="openAd('https://www.effectivegatecpm.com/br4wicq9e?key=c70105fc2f5c497047280b40f41c65ae', 120, 0.10)">কাজ শুরু করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- লাইভ ইউজার কাউন্টার (সিমুলেশন) ---
+        let users = 5000;
+        document.getElementById('user-count').textContent = users;
+        setInterval(() => {
+            users = 5000 + Math.floor(Math.random() * 50);
+            document.getElementById('user-count').textContent = users;
+        }, 3000);
+
+        // --- বিজ্ঞাপন নিয়ন্ত্রণ ও আয় লজিক ---
+        let adsWatched = localStorage.getItem('adsWatched') ? parseInt(localStorage.getItem('adsWatched')) : 0;
+        let totalEarnings = localStorage.getItem('totalEarnings') ? parseFloat(localStorage.getItem('totalEarnings')) : 0.00;
+        let lastReset = localStorage.getItem('lastReset') ? parseInt(localStorage.getItem('lastReset')) : 0;
+        const LIMIT = 10;
+        const RESET_TIME = 2 * 60 * 60 * 1000; // 2 ঘণ্টা
+
+        function updateStatsDisplay() {
+            document.getElementById('ad-limit').textContent = adsWatched;
+            document.getElementById('total-earnings').textContent = totalEarnings.toFixed(2);
+        }
+
+        function checkAdLimit() {
+            let now = new Date().getTime();
+            if (now - lastReset > RESET_TIME) {
+                adsWatched = 0;
+                localStorage.setItem('adsWatched', 0);
+                localStorage.setItem('lastReset', now);
+            }
+            updateStatsDisplay();
+            
+            if (adsWatched >= LIMIT) {
+                disableButtons();
+                startCooldownTimer(now);
+            }
+        }
+
+        function disableButtons() {
+            document.querySelectorAll('.task-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.textContent = "সীমা শেষ (২ ঘণ্টা পর আবার)";
+            });
+        }
+
+        function startCooldownTimer(now) {
+            let timeLeft = RESET_TIME - (now - lastReset);
+            let timerDisplay = document.getElementById('timer-display');
+            
+            let timerInterval = setInterval(() => {
+                let hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                timerDisplay.textContent = hours + "h " + minutes + "m " + seconds + "s ";
+                timeLeft -= 1000;
+
+                if (timeLeft < 0) {
+                    clearInterval(timerInterval);
+                    location.reload(); 
+                }
+            }, 1000);
+        }
+
+        // --- প্রাথমিক ১ সেকেন্ডের টাইমার ---
+        let timeLeftSplash = 1;
+        const countdownElement = document.getElementById('countdown');
+        const adScreen = document.getElementById('ad-screen');
+        const mainContent = document.getElementById('main-content');
+        
+        // --- প্রথম বিজ্ঞাপন খোলার লজিক ---
+        function openInitialAd() {
+            window.open('https://www.effectivegatecpm.com/rsqjvvpd0c?key=168766144dc9e95b5fb74b596280a350', '_blank');
+        }
+
+        const timer = setInterval(() => {
+            timeLeftSplash--;
+            countdownElement.textContent = timeLeftSplash;
+            if (timeLeftSplash <= 0) {
+                clearInterval(timer);
+                goToMain(); // ১ সেকেন্ড পর স্বয়ংক্রিয়ভাবে মেইন পেজে যাবে
+            }
+        }, 1000);
+
+        function goToMain() {
+            adScreen.style.display = 'none';
+            mainContent.style.display = 'block';
+            checkAdLimit();
+            openInitialAd(); // মেইন পেজ আসার সাথে সাথে প্রথম বিজ্ঞাপন খুলবে
+        }
+
+        // --- কাজের বিজ্ঞাপন খোলার ফাংশন ---
+        function openAd(url, seconds, earnings) {
+            if (adsWatched < LIMIT) {
+                window.open(url, '_blank');
+                adsWatched++;
+                totalEarnings += earnings;
+                localStorage.setItem('adsWatched', adsWatched);
+                localStorage.setItem('totalEarnings', totalEarnings);
+                updateStatsDisplay();
+                
+                if (adsWatched >= LIMIT) {
+                    checkAdLimit();
+                }
+            }
+        }
+        
+        // --- Back Button Ad Logic ---
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function () {
+            window.open('https://www.effectivegatecpm.com/rsqjvvpd0c?key=168766144dc9e95b5fb74b596280a350', '_blank');
+            window.history.pushState(null, null, window.location.href);
+        };
+    </script>
+</body>
+</html>
